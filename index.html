@@ -383,7 +383,7 @@ function trendHtml(byDay) {
     <polyline fill="none" stroke="#7d1219" stroke-width="5" transform="translate(2 6)" opacity=".55" vector-effect="non-scaling-stroke" points="${pts.map(x => x[0] + ',' + x[1]).join(' ')}"/>
     <polyline fill="none" stroke="var(--red)" stroke-width="4" vector-effect="non-scaling-stroke" points="${pts.map(x => x[0] + ',' + x[1]).join(' ')}"/>
     ${pts.map(([x, y, d, v]) => `<path d="M${x} ${y}h0" stroke="var(--red)" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke"><title>${esc(d)}: ${tk(v)}</title></path><path data-pt="${esc(d)}" tabindex="0" role="button" aria-label="${esc(d)}" d="M${x} ${y}h0" stroke="transparent" stroke-width="24" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join('')}
-    </svg><small>${p[0][0]} – ${p[p.length - 1][0]}। ${T('Tap a point to see details.')}</small><div id="pt" aria-live="polite"></div></div>`;
+    </svg><small>${p[0][0]} – ${p[p.length - 1][0]}${lang === 'bn' ? '।' : '.'} ${T('Tap a point to see details.')}</small><div id="pt" aria-live="polite"></div></div>`;
 }
 
 function showPoint(e) {
@@ -472,7 +472,7 @@ function cleanPrint() {
   document.body.classList.remove('printing');
   const old = $('printArea'); if (old) old.remove();
 }
-window.addEventListener('afterprint', cleanPrint);
+['pointerdown', 'keydown'].forEach(n => document.addEventListener(n, () => { if ($('printArea')) cleanPrint(); }, true));
 
 let excelLib;
 function loadExcel() {
@@ -643,9 +643,8 @@ $('theme').onclick = () => setTheme(document.documentElement.dataset.theme === '
 async function load() {
   try {
     db = await api({ action: 'data' });
-    if (filter === 'all') return setRange('all');
     $('noteText').textContent = db.note; $('note').hidden = !db.note;
-    render();
+    filter === 'all' ? setRange('all') : render();
   } catch (e) { $('report').textContent = T('Could not load data.') + ' ' + e.message; }
 }
 async function loadAdmin() {
