@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TVS Wholesale | Sales Portal</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAACEElEQVR4XnWSz28SURDH37wuJZFllVM1sbbEs/HQxB8rXIzVi3jRG40e9OrB/8TEC6ZCmh60XBo9GJpUQ4MWQ3rqLjYBYtJSgxgVFotEYHfGzC7itonfw8ubefPrZT5AREII7wSA8eV/TkW4AvgXcURE5L16UrySIxGBlGNrVAXRFyEkuOI0ECBlOp1pNpvkqtFoZDIZLgGjPlwCCRHRJkLbrhQKIVVdf7POLsTcWi6khqqFd2jbHOBKEpIAoFYLqrXl1dXLul4sfvDalkqlS7q+lF0Bc4faFocR8Ug4GMhKzbTaH780FlMpwzB6vd5Bt1sul5+lnu58/1Y+sKRh4nAIAJzg7H+WWnjx1cvr8fhsNBoOq6ZpGsa2qoZno9H5eDy9lpPBoLNX5wQkCvT7W/mNaq2WXFhARF2/8n6TFYvFEDGZTFaq1a38RuB3H4mETUStdnruwlI2S+7X93Z3byYSiVuJ/Xod+be0vPLi+dxFsjo2oiIRReTEnbv3lPZPEoImJs7MzJAgAHl6ehrdpdz++oMe3BfHNek4gI7DPsTe4yfYak/emFfOn/vUbAqisydP2dvG4HVOTk0de/RQuPsGHsvdNgAMN4uDt3nqdIKaJgT0Ox3QtMlrVwMxnQHx08Ypf7nA7i/Hsni6SESGQkwhItcbdUCekw0XB777cOJQ73UMsh9vH4Uew4fA9Tr8AVx4UAUSV50sAAAAAElFTkSuQmCC">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef1f7;--card:#fff;--ink:#14213d;--mute:#64708a;--line:#dbe0ec;--blue:#1d3270;--red:#d71920;color-scheme:light}
@@ -62,9 +63,9 @@ button{transition:transform .1s}button:active{transform:translateY(2px)}
 .total{color:var(--red);text-shadow:0 2px 0 #0002}
 @media(max-width:600px){header{padding:8px 10px;gap:6px}header h1{font-size:1.05rem}.brand img{height:28px;max-width:80px}header button{padding:4px 10px;font-size:.85rem}}
 .bars{gap:14px;height:240px;padding-right:8px}
-.bars i{position:relative;width:60%;border-radius:0;background:linear-gradient(90deg,#ff7a80,#d9363e)}
-.bars i::before{content:"";position:absolute;left:0;bottom:100%;width:100%;height:8px;background:#ffa6aa;transform-origin:bottom;transform:skewX(-45deg)}
-.bars i::after{content:"";position:absolute;left:100%;top:0;width:8px;height:100%;background:#8e1820;transform-origin:left;transform:skewY(-45deg)}
+.bars i{position:relative;width:60%;border-radius:0;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c))}
+.bars i::before{content:"";position:absolute;left:0;bottom:100%;width:100%;height:8px;background:color-mix(in srgb,var(--c) 50%,#fff);transform-origin:bottom;transform:skewX(-45deg)}
+.bars i::after{content:"";position:absolute;left:100%;top:0;width:8px;height:100%;background:color-mix(in srgb,var(--c) 65%,#000);transform-origin:left;transform:skewY(-45deg)}
 .bars b{margin-bottom:12px}
 .box,#note{background:color-mix(in srgb,var(--card) 86%,transparent)}
 #scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.6}
@@ -86,6 +87,49 @@ button{transition:transform .1s}button:active{transform:translateY(2px)}
 #note:hover #noteText{animation-play-state:paused}
 @keyframes slide{from{transform:translateX(0) rotateX(0)}25%{transform:translateX(-25%) rotateX(14deg)}50%{transform:translateX(-50%) rotateX(0)}75%{transform:translateX(-75%) rotateX(-14deg)}to{transform:translateX(-100%) rotateX(0)}}
 @media(prefers-reduced-motion:reduce){#note{white-space:pre-wrap}#noteText{animation:none;padding:8px 0}}
+.head{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px;position:sticky;left:0}
+.head h2{margin:0}
+.tools{display:flex;gap:6px;margin-left:auto}
+.tools button{padding:4px 12px;font-size:.85rem;font-weight:700;color:#fff;border:0;border-radius:20px;background:#2563eb}
+.tools button[data-xls]{background:#0f8a6d}
+.records{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.records th{background:linear-gradient(180deg,#2b47a0,#14245c);color:#fff;border-bottom:3px solid var(--red);padding:11px 12px}
+.records td{padding:9px 12px}
+.records tr:nth-child(even) td{background:color-mix(in srgb,#2563eb 8%,var(--card))}
+.records tr:hover td{background:color-mix(in srgb,#f59e0b 20%,var(--card))}
+.records td:first-child{font-weight:700;border-left:5px solid var(--c,var(--line))}
+.records .pill{display:inline-block;padding:1px 12px;border-radius:20px;background:var(--c);color:#fff;font-size:.85rem;font-weight:700}
+.records .amt{font-weight:700}
+.records .amt i{display:block;height:5px;margin:3px 0 0 auto;border-radius:5px;background:var(--c)}
+.records tr.sum td{background:linear-gradient(180deg,#f0535a,#b5131a);color:#fff;font-weight:700;border:0}
+#printArea{display:none}
+@page{size:A4 portrait;margin:10mm}
+@media print{
+  body.printing{--card:#fff;--ink:#14213d;--mute:#4b5670;--line:#cfd5e3;--blue:#1d3270;--red:#d71920;background:#fff;color:#14213d;font-size:12px;color-scheme:light}
+  body.printing *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important;text-shadow:none!important;animation:none!important}
+  body.printing>*{display:none!important}
+  body.printing>#printArea{display:block!important}
+  #printArea .ph{border-bottom:3px solid var(--red);margin-bottom:10px;padding-bottom:6px}
+  #printArea .ph b{display:block;font-size:18px;color:var(--blue)}
+  #printArea .box{background:#fff;border:0;border-radius:0;padding:0;margin:0;overflow:visible}
+  #printArea .head{position:static}
+  #printArea .total{font-size:34px}
+  #printArea .kpi{grid-template-columns:repeat(3,1fr)}
+  #printArea .kpi>div{break-inside:avoid}
+  #printArea td,#printArea th{white-space:normal;padding:4px 5px}
+  #printArea td.n{white-space:nowrap}
+  #printArea thead{display:table-header-group}
+  #printArea tr{break-inside:avoid}
+  #printArea .pg+.pg{break-before:page}
+  #printArea h2{margin:0 0 6px}
+  #printArea .records{font-size:11px;line-height:1.35}
+  #printArea .records th{padding:5px 8px}
+  #printArea .records td{padding:3px 8px}
+  #printArea .records .pill{font-size:10px;padding:0 10px}
+  #printArea .records .amt i{height:2px;margin-top:1px}
+  #printArea .bars{min-width:0;gap:10px;font-size:10px}
+  #printArea .bars div{font-size:9px}
+}
 </style>
 </head>
 <body>
@@ -187,6 +231,7 @@ const BN = {
   'Target':'টার্গেট','months':'মাস','Remaining Target':'বাকি টার্গেট','Achievement':'অর্জন','Engine Oil Qty':'ইঞ্জিন অয়েল পরিমাণ','Average Daily Sales':'গড় দৈনিক সেলস','Highest Sales Day':'সর্বোচ্চ সেলসের দিন','Lowest Sales Day':'সর্বনিম্ন সেলসের দিন','Projected Month Sales':'মাস শেষে সম্ভাব্য সেলস','Required per Day':'প্রতিদিন দরকার','Fiscal year':'অর্থবছর','Total Sales':'মোট সেলস',
   'Detailed Records':'বিস্তারিত রেকর্ড','Date':'তারিখ','Day':'বার','Amount':'টাকা','No data for this period.':'এই সময়ে কোনো ডেটা নেই।',
   'Last Week Sales, Saturday to Thursday':'গত সপ্তাহের সেলস, শনিবার থেকে বৃহস্পতিবার','Saturday':'শনিবার','Sunday':'রবিবার','Monday':'সোমবার','Tuesday':'মঙ্গলবার','Wednesday':'বুধবার','Thursday':'বৃহস্পতিবার','Week Total':'সপ্তাহের মোট','Average':'গড়','Daily Sales Trend':'দৈনিক সেলস ট্রেন্ড','Highest':'সর্বোচ্চ',
+  'Print':'প্রিন্ট','Download':'ডাউনলোড','Please wait…':'অপেক্ষা করুন…','Could not create the file.':'ফাইল তৈরি করা যায়নি।','Total':'মোট','Grand Total':'সর্বমোট',
   'Tap a point to see details.':'বিস্তারিত দেখতে বিন্দুতে ক্লিক করুন।','Daily Target':'দৈনিক টার্গেট','Month-wise Report':'মাসভিত্তিক রিপোর্ট','Month':'মাস','Sales':'সেলস','Engine Lub Qty':'ইঞ্জিন লুব পরিমাণ','Avg / Sales Day':'গড় / সেলস দিন','Monthly Sales Trend':'মাসিক সেলস ট্রেন্ড'
 };
 const ERR = { 'ID বা Password ভুল':'Wrong ID or password', 'অনেকবার ভুল হয়েছে, ১০ মিনিট পরে চেষ্টা করুন':'Too many attempts. Try again in 10 minutes', 'অনুমতি নেই':'Not allowed', 'তারিখ দিন':'Enter a date', 'সঠিক সংখ্যা দিন':'Enter a valid number', 'User ID ইংরেজি অক্ষর/সংখ্যায় দিন':'Use English letters or numbers for the User ID', 'Password কমপক্ষে ৬ অক্ষর দিন':'Password needs at least 6 characters', 'এই ID আগে থেকেই আছে':'This ID already exists' };
@@ -199,6 +244,9 @@ const short = n => n >= 1e7 ? num(n / 1e7, 2) + (lang === 'bn' ? ' কোটি'
 const iso = d => new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const now = new Date(), Y = now.getFullYear(), M = now.getMonth(), today = iso(now);
 let db, me = null, filter = 'this';
+let summary = [], records = [], trend = [];
+const COLORS = ['#2563eb', '#0f8a6d', '#d9363e', '#8b45d6', '#c2620a', '#0b7fab', '#be185d', '#4d7c0f', '#4338ca', '#a16207', '#0f766e', '#9333ea'];
+const TK = '[>=10000000]"৳ "##\\,##\\,##\\,##0;[>=100000]"৳ "##\\,##\\,##0;"৳ "##,##0', PC = '0.00%', QT = '#,##0';
 try { me = JSON.parse(sessionStorage.getItem('tvs')); } catch (e) {}
 
 async function api(body) {
@@ -272,12 +320,42 @@ function render() {
   }
   const fy = fyStart(b), year = db.sales.filter(([d]) => d >= fy + '-04-01' && d <= fy + 1 + '-03-31').reduce((s, x) => s + x[1], 0);
   stats.push([T('Fiscal year') + ' ' + yr(fy), tk(year) + `<br><small>${T('Target')} ${tk(db.yearly)}</small>`]);
-  $('report').innerHTML = `<div class="box"><span>${T('Total Sales')}</span><div class="total">${tk(total)}</div>
+  summary = [
+    [T('Total Sales'), total, TK],
+    [T('Target') + ' (' + num(months) + ' ' + T('months') + ')', target, TK],
+    [T('Achievement'), pct / 100, PC],
+    [T('Remaining Target'), Math.max(target - total, 0), TK],
+    [T('Engine Oil Qty'), sum(oil), QT],
+    [T('Average Daily Sales'), sold.length ? total / sold.length : 0, TK],
+    [T('Highest Sales Day'), sold[0] ? sold[0][1] : '-', TK, sold[0] ? sold[0][0] : ''],
+    [T('Lowest Sales Day'), sold.length ? sold[sold.length - 1][1] : '-', TK, sold.length ? sold[sold.length - 1][0] : '']
+  ];
+  if (filter === 'this') {
+    const last = new Date(Y, M + 1, 0).getDate();
+    summary.push([T('Projected Month Sales'), total / now.getDate() * last, TK],
+      [T('Required per Day'), Math.max(target - total, 0) / (last - now.getDate() + 1), TK]);
+  }
+  summary.push([T('Fiscal year') + ' ' + yr(fy), year, TK, T('Target') + ' ' + tk(db.yearly)]);
+  records = days.slice().reverse().map(d => [d, byDay[d] || 0, oil[d] || 0]);
+  trend = Object.entries(byDay).sort();
+  $('report').innerHTML = `<div class="box"><div class="head"><span>${T('Total Sales')}</span>${tools('total')}</div><div class="total">${tk(total)}</div>
     <div class="track big"><i style="width:${Math.min(pct, 100)}%"></i><b>${num(pct, 2)}%</b></div>
     <div class="grid kpi">${stats.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div></div>
     ${weekHtml()}${trendHtml(byDay)}${monthHtml(b)}
-    <div class="box"><h2>${T('Detailed Records')}</h2><table><tr><th>${T('Date')}</th><th>${T('Day')}</th><th class="n">${T('Amount')}</th><th class="n">${T('Engine Oil Qty')}</th></tr>
-    ${days.map(d => `<tr><td>${esc(d)}</td><td>${new Date(d + 'T00:00').toLocaleDateString(loc(), { weekday: 'long' })}</td><td class="n">${tk(byDay[d] || 0)}</td><td class="n">${num(oil[d] || 0)}</td></tr>`).join('') || `<tr><td colspan="4">${T('No data for this period.')}</td></tr>`}</table></div>`;
+    <div class="box">${head(T('Detailed Records'), 'records')}${recordsTable(days, byDay, oil)}</div>`;
+}
+function recordsTable(days, byDay, oil) {
+  const max = Math.max(1, ...days.map(d => byDay[d] || 0));
+  const add = o => days.reduce((s, d) => s + (o[d] || 0), 0);
+  const rows = days.map(d => {
+    const date = new Date(d + 'T00:00'), color = COLORS[date.getDay()], v = byDay[d] || 0;
+    return `<tr style="--c:${color}"><td>${esc(d)}</td><td><span class="pill">${date.toLocaleDateString(loc(), { weekday: 'long' })}</span></td>
+      <td class="n amt">${tk(v)}<i style="width:${Math.max(v / max * 100, 0)}%"></i></td><td class="n">${num(oil[d] || 0)}</td></tr>`;
+  }).join('');
+  const body = rows
+    ? rows + `<tr class="sum"><td colspan="2">${T('Total')}</td><td class="n">${tk(add(byDay))}</td><td class="n">${num(add(oil))}</td></tr>`
+    : `<tr><td colspan="4">${T('No data for this period.')}</td></tr>`;
+  return `<table class="records"><tr><th>${T('Date')}</th><th>${T('Day')}</th><th class="n">${T('Amount')}</th><th class="n">${T('Engine Oil Qty')}</th></tr>${body}</table>`;
 }
 const fyStart = d => Number(d.slice(0, 4)) - (d.slice(5, 7) < '04' ? 1 : 0);
 const sumOn = (list, test) => list.reduce((s, [d, v]) => test(d) ? s + v : s, 0);
@@ -298,7 +376,7 @@ function trendHtml(byDay) {
   if (p.length < 2) return '';
   const max = Math.max(...p.map(x => x[1])) || 1;
   const pts = p.map(([d, v], i) => [i / (p.length - 1) * 600, 170 - v / max * 160, d, v]);
-  return `<div class="box"><h2>📈 ${T('Daily Sales Trend')}</h2><small>${T('Highest')} ${tk(max)}</small>
+  return `<div class="box">${head('📈 ' + T('Daily Sales Trend'), 'trend')}<small>${T('Highest')} ${tk(max)}</small>
     <svg viewBox="-4 0 608 180" preserveAspectRatio="none" role="img" aria-label="Daily sales trend">
     <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0535a" stop-opacity=".55"/><stop offset="1" stop-color="#f0535a" stop-opacity=".03"/></linearGradient></defs>
     <polygon fill="url(#area)" points="0,178 ${pts.map(x => x[0] + ',' + x[1]).join(' ')} 600,178"/>
@@ -320,22 +398,236 @@ function showPoint(e) {
 document.addEventListener('click', showPoint);
 document.addEventListener('keydown', e => { if (e.key === 'Enter') showPoint(e); });
 
-function monthHtml(end) {
+function monthList(end) {
   const fy = fyStart(end);
-  const list = Array.from({ length: 12 }, (_, i) => {
+  return Array.from({ length: 12 }, (_, i) => {
     const date = new Date(fy, 3 + i, 1), key = iso(date).slice(0, 7), inM = d => d.startsWith(key);
     const sales = sumOn(db.sales, inM), days = new Set(db.sales.filter(([d, v]) => inM(d) && v > 0).map(x => x[0])).size;
-    return { key, name: date.toLocaleDateString(loc(), { month: 'short', year: 'numeric' }), short: date.toLocaleDateString(loc(), { month: 'short' }),
+    return { key, color: COLORS[i], name: date.toLocaleDateString(loc(), { month: 'short', year: 'numeric' }), short: date.toLocaleDateString(loc(), { month: 'short' }),
       sales, oil: sumOn(db.oil, inM), avg: days ? sales / days : 0, pct: db.monthly ? sales / db.monthly * 100 : 0 };
   }).filter(m => m.key <= today.slice(0, 7));
+}
+
+function monthHtml(end) {
+  const fy = fyStart(end), list = monthList(end);
   const max = Math.max(db.monthly, ...list.map(m => m.sales)) || 1;
-  return `<div class="box"><h2>📊 ${T('Month-wise Report')} (${yr(fy)})</h2><table>
+  return `<div class="box">${head('📊 ' + T('Month-wise Report') + ' (' + yr(fy) + ')', 'month')}<table>
     <tr><th>${T('Month')}</th><th class="n">${T('Sales')}</th><th class="n">${T('Target')}</th><th>${T('Achievement')}</th><th class="n">${T('Engine Lub Qty')}</th><th class="n">${T('Avg / Sales Day')}</th></tr>
     ${list.map(m => `<tr><td>${m.name}</td><td class="n">${tk(m.sales)}</td><td class="n">${tk(db.monthly)}</td>
-      <td style="min-width:120px">${num(m.pct, 1)}%<div class="track" style="height:8px"><i style="width:${Math.min(m.pct, 100)}%"></i></div></td>
+      <td style="min-width:120px">${num(m.pct, 1)}%<div class="track" style="height:12px"><i style="width:${Math.min(m.pct, 100)}%;background:${m.color};border-radius:9px"></i></div></td>
       <td class="n">${num(m.oil)}</td><td class="n">${tk(m.avg)}</td></tr>`).join('')}</table></div>
-    <div class="box"><h2>${T('Monthly Sales Trend')}</h2><div class="bars">
-    ${list.map(m => `<div title="${tk(m.sales)}"><b>${short(m.sales)}</b><i style="height:${m.sales / max * 160}px"></i><span>${m.short}</span></div>`).join('')}</div></div>`;
+    <div class="box">${head(T('Monthly Sales Trend'), 'bars')}<div class="bars">
+    ${list.map(m => `<div title="${tk(m.sales)}"><b>${short(m.sales)}</b><i style="--c:${m.color};height:${m.sales / max * 160}px"></i><span>${m.short}</span></div>`).join('')}</div></div>`;
+}
+
+// ---------- Print ও Excel ডাউনলোড ----------
+const tools = key => `<div class="tools"><button type="button" data-print>🖨️ ${T('Print')}</button><button type="button" data-xls="${key}">⬇️ ${T('Download')}</button></div>`;
+const head = (title, key) => `<div class="head"><h2>${title}</h2>${tools(key)}</div>`;
+const rangeText = () => `${T('From')}: ${$('from').value}   ${T('To')}: ${$('to').value}`;
+const isYearly = key => key === 'month' || key === 'bars';
+const subText = key => isYearly(key) ? `${T('Fiscal year')} ${yr(fyStart($('to').value))}` : rangeText();
+
+const pageHead = text => `<div class="ph"><b>TVS Wholesale Portal | Modina Auto Parts Ltd.</b><span>${text}</span></div>`;
+const monthName = key => new Date(key + '-01T00:00').toLocaleDateString(loc(), { month: 'long', year: 'numeric' });
+// records আগে থেকেই পুরোনো → নতুন ক্রমে সাজানো
+function byMonth() {
+  const groups = new Map();
+  records.forEach(r => { const k = r[0].slice(0, 7); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
+  return [...groups];
+}
+function recordsPages() {
+  const groups = byMonth(), box = document.createElement('div');
+  box.className = 'box';
+  const sum = i => records.reduce((s, r) => s + r[i], 0);
+  box.innerHTML = (groups.length ? groups : [['', []]]).map(([key, list], i) => {
+    const sales = Object.fromEntries(list.map(r => [r[0], r[1]])), qty = Object.fromEntries(list.map(r => [r[0], r[2]]));
+    const many = groups.length > 1;
+    const grand = many && i === groups.length - 1
+      ? `<table class="records" style="margin-top:8px"><tr class="sum"><td>${T('Grand Total')}: ${tk(sum(1))}</td><td class="n">${T('Engine Oil Qty')}: ${num(sum(2))}</td></tr></table>` : '';
+    return `<div class="pg">${pageHead(subText('records'))}<h2>${T('Detailed Records')}${key ? ' — ' + monthName(key) : ''}</h2>${recordsTable(list.map(r => r[0]), sales, qty)}${grand}</div>`;
+  }).join('');
+  return box;
+}
+function printBox(btn) {
+  cleanPrint();
+  const key = btn.parentElement.querySelector('[data-xls]').dataset.xls;
+  const copy = key === 'records' ? recordsPages() : btn.closest('.box').cloneNode(true);
+  copy.querySelectorAll('.tools, #pt').forEach(el => el.remove());
+  // কপির SVG gradient-এর আলাদা ID দরকার, নইলে প্রিন্টে রং আসে না
+  copy.querySelectorAll('linearGradient').forEach(g => {
+    copy.querySelectorAll(`[fill="url(#${g.id})"]`).forEach(el => el.setAttribute('fill', `url(#print-${g.id})`));
+    g.id = 'print-' + g.id;
+  });
+  // লম্বা টেবিলের হেডার প্রতি পাতায় আসবে
+  copy.querySelectorAll('table').forEach(t => { if (!t.querySelector('th')) return; const h = t.createTHead(); h.appendChild(t.rows[0]); });
+  const area = document.createElement('div');
+  area.id = 'printArea';
+  if (key !== 'records') area.innerHTML = pageHead(subText(key));
+  area.appendChild(copy);
+  document.body.appendChild(area);
+  document.body.classList.add('printing');
+  setTimeout(() => window.print(), 300);
+}
+function cleanPrint() {
+  document.body.classList.remove('printing');
+  const old = $('printArea'); if (old) old.remove();
+}
+window.addEventListener('afterprint', cleanPrint);
+
+let excelLib;
+function loadExcel() {
+  if (window.ExcelJS) return Promise.resolve();
+  return excelLib = excelLib || new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
+    s.onload = ok;
+    s.onerror = () => { excelLib = null; s.remove(); fail(new Error('ExcelJS')); };
+    document.head.appendChild(s);
+  });
+}
+
+// Excel-এ বসানোর জন্য চার্টের ছবি
+function chartImage(items, type) {
+  const W = 1400, H = 600, L = 30, R = 30, TOP = 60, BOT = 60;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+  x.textAlign = 'center';
+  const max = Math.max(...items.map(i => i.value)) || 1;
+  const y = v => H - BOT - v / max * (H - TOP - BOT);
+  x.strokeStyle = '#dbe0ec';
+  for (let g = 0; g <= 4; g++) { x.beginPath(); x.moveTo(L, y(max * g / 4)); x.lineTo(W - R, y(max * g / 4)); x.stroke(); }
+  if (type === 'line') {
+    const px = i => L + 40 + i * (W - L - R - 80) / Math.max(items.length - 1, 1);
+    x.beginPath(); items.forEach((it, i) => i ? x.lineTo(px(i), y(it.value)) : x.moveTo(px(i), y(it.value)));
+    x.strokeStyle = '#d71920'; x.lineWidth = 5; x.stroke();
+    x.fillStyle = '#d71920';
+    items.forEach((it, i) => { x.beginPath(); x.arc(px(i), y(it.value), 6, 0, 7); x.fill(); });
+    x.fillStyle = '#14213d'; x.font = '22px sans-serif';
+    x.textAlign = 'left'; x.fillText(`${T('Highest')} ${tk(max)}`, L, 32);
+    x.fillText(items[0].label, L, H - 20);
+    x.textAlign = 'right'; x.fillText(items[items.length - 1].label, W - R, H - 20);
+  } else {
+    const slot = (W - L - R) / Math.max(items.length, 1), bw = Math.min(slot * .6, 110);
+    items.forEach((it, i) => {
+      const mid = L + slot * i + slot / 2;
+      x.fillStyle = it.color; x.fillRect(mid - bw / 2, y(it.value), bw, H - BOT - y(it.value));
+      x.fillStyle = '#14213d'; x.font = 'bold 20px sans-serif'; x.fillText(it.text, mid, y(it.value) - 10);
+      x.font = '22px sans-serif'; x.fillText(it.label, mid, H - 20);
+    });
+  }
+  return c.toDataURL('image/png');
+}
+
+async function downloadExcel(key) {
+  await loadExcel();
+  const weekday = d => new Date(d + 'T00:00').toLocaleDateString(loc(), { weekday: 'long' });
+  const date = d => /^\d{4}-\d\d-\d\d$/.test(d) ? new Date(d + 'T00:00:00Z') : d;
+  const end = $('to').value;
+  let title, file, cols, rows, chart, totals, colors;
+
+  if (key === 'total') {
+    title = T('Total Sales'); file = 'Total-Sales';
+    cols = [['', 36], ['', 24], ['', 30]];
+    rows = summary.map(([k, v, f, note]) => [k, { v, f }, note || '']);
+  } else if (key === 'trend') {
+    title = T('Daily Sales Trend'); file = 'Daily-Sales-Trend';
+    cols = [[T('Date'), 18], [T('Day'), 22], [T('Sales'), 24, TK]];
+    rows = trend.map(([d, v]) => [date(d), weekday(d), v]);
+    chart = chartImage(trend.map(([d, v]) => ({ label: d, value: v })), 'line');
+  } else if (key === 'records') {
+    title = T('Detailed Records'); file = 'Detailed-Records';
+    cols = [[T('Date'), 18], [T('Day'), 20], [T('Amount'), 24, TK], [T('Engine Oil Qty'), 22, QT]];
+    rows = [];
+  } else {
+    const list = monthList(end);
+    colors = list.map(m => m.color);
+    if (key === 'month') {
+      title = T('Month-wise Report'); file = 'Month-wise-Report';
+      cols = [[T('Month'), 15], [T('Sales'), 18, TK], [T('Target'), 18, TK], [T('Achievement'), 14, PC], [T('Engine Lub Qty'), 17, QT], [T('Avg / Sales Day'), 18, TK]];
+      rows = list.map(m => [m.name, m.sales, db.monthly, m.pct / 100, m.oil, m.avg]);
+      chart = chartImage(list.map(m => ({ label: m.short, value: m.pct, text: num(m.pct, 1) + '%', color: m.color })), 'bar');
+    } else {
+      title = T('Monthly Sales Trend'); file = 'Monthly-Sales-Trend';
+      cols = [[T('Month'), 36], [T('Sales'), 48, TK]];
+      rows = list.map(m => [m.name, m.sales]);
+      chart = chartImage(list.map(m => ({ label: m.short, value: m.sales, text: short(m.sales), color: m.color })), 'bar');
+    }
+  }
+
+  const wb = new ExcelJS.Workbook();
+  const ws = wb.addWorksheet(file.slice(0, 31), {
+    pageSetup: { paperSize: 9, orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 0, horizontalCentered: true,
+      ...(key === 'records' && { fitToPage: false, scale: 100 }),
+      margins: { left: .4, right: .4, top: .5, bottom: .5, header: .2, footer: .2 } },
+    headerFooter: { oddFooter: '&CPage &P / &N' }
+  });
+  cols.forEach(([, width], i) => ws.getColumn(i + 1).width = width);
+  const banner = (row, text, font) => {
+    ws.mergeCells(row, 1, row, cols.length);
+    const cell = ws.getCell(row, 1);
+    cell.value = text; cell.font = font; cell.alignment = { horizontal: 'center', vertical: 'middle' };
+  };
+  banner(1, 'TVS Wholesale Portal | Modina Auto Parts Ltd.', { bold: true, size: 15, color: { argb: 'FF1D3270' } });
+  banner(2, title, { bold: true, size: 13, color: { argb: 'FFD71920' } });
+  banner(3, subText(key), { size: 10 });
+
+  let r = 5;
+  if (chart && rows.length) {
+    const width = Math.min(cols.reduce((s, c) => s + c[1] * 7 + 5, 0), 700), height = Math.round(width * 600 / 1400);
+    ws.addImage(wb.addImage({ base64: chart, extension: 'png' }), { tl: { col: 0, row: r - 1 }, ext: { width, height } });
+    r += Math.ceil(height / 20) + 1;
+  }
+
+  const thin = { style: 'thin', color: { argb: 'FFCFD5E3' } };
+  const addRow = (values, style) => {
+    const row = ws.getRow(r);
+    values.forEach((raw, i) => {
+      const cell = row.getCell(i + 1);
+      const special = raw && typeof raw === 'object' && !(raw instanceof Date);
+      cell.value = special ? raw.v : raw;
+      const fmt = raw instanceof Date ? 'dd-mm-yyyy' : special ? raw.f : cols[i][2];
+      if (fmt) cell.numFmt = fmt;
+      cell.border = { top: thin, left: thin, bottom: thin, right: thin };
+      cell.alignment = { horizontal: typeof cell.value === 'number' ? 'right' : 'left', vertical: 'middle', wrapText: true };
+      if (style) {
+        cell.font = { bold: true, color: { argb: style.ink } };
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: style.bg } };
+      }
+    });
+    r++;
+    return row;
+  };
+  if (key !== 'total') {
+    ws.pageSetup.printTitlesRow = key === 'records' ? `1:${r}` : `${r}:${r}`;
+    addRow(cols.map(c => c[0]), { ink: 'FFFFFFFF', bg: 'FF1D3270' });
+  }
+  rows.forEach((values, i) => {
+    const row = addRow(values);
+    if (key === 'month' || key === 'bars') {
+      const argb = 'FF' + colors[i].slice(1).toUpperCase();
+      const mark = row.getCell(1);
+      mark.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb } };
+      mark.font = { bold: true, color: { argb: 'FFFFFFFF' } };
+    }
+  });
+  if (key === 'records') {
+    const groups = byMonth(), style = { ink: 'FF14213D', bg: 'FFEEF1F7' };
+    const total = (label, list) => addRow([label, '', list.reduce((s, x) => s + x[1], 0), list.reduce((s, x) => s + x[2], 0)], style);
+    groups.forEach(([month, list], i) => {
+      list.forEach(([d, v, q]) => addRow([date(d), weekday(d), v, q]).height = 17);
+      const last = total(`${monthName(month)} ${T('Total')}`, list);
+      if (i < groups.length - 1) last.addPageBreak();
+    });
+    if (groups.length > 1) total(T('Grand Total'), records);
+  }
+
+  const blob = new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `${file}_${isYearly(key) ? 'FY' + fyStart(end) : $('from').value + '_' + end}.xlsx`;
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
 }
 
 function setTheme(t) {
@@ -372,6 +664,13 @@ document.addEventListener('click', async e => {
   if (d.page) d.page === 'out' ? logout() : show(d.page);
   if (d.range) setRange(d.range);
   if ('refresh' in d) load();
+  if ('print' in d) printBox(t);
+  if (d.xls) {
+    t.disabled = true; toast(T('Please wait…'));
+    try { await downloadExcel(d.xls); $('msg').hidden = true; }
+    catch (err) { console.error(err); toast(T('Could not create the file.')); }
+    t.disabled = false;
+  }
   if (d.edit) { f.elements.old.value = f.elements.id.value = d.edit; f.elements.pass.value = ''; f.elements.pass.focus(); }
   if (d.del) {
     if (t.textContent !== T('Confirm?')) return t.textContent = T('Confirm?');
