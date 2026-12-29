@@ -91,7 +91,12 @@ button{transition:transform .1s}button:active{transform:translateY(2px)}
 .head h2{margin:0}
 .tools{display:flex;gap:6px;margin-left:auto}
 .tools button{padding:4px 12px;font-size:.85rem;font-weight:700;color:#fff;border:0;border-radius:20px;background:#2563eb}
-.tools button[data-xls]{background:#0f8a6d}
+.tools button[data-menu]{background:#0f8a6d}
+.head{z-index:3}
+.dd{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 4px);display:flex;flex-direction:column;gap:4px;padding:6px;min-width:130px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 20px #0004}
+.tools .menu button{border-radius:6px;text-align:left;background:#0f8a6d}
+.tools .menu button[data-pdf]{background:#c5161d}
 .records{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .records th{background:linear-gradient(180deg,#2b47a0,#14245c);color:#fff;border-bottom:3px solid var(--red);padding:11px 12px}
 .records td{padding:9px 12px}
@@ -102,33 +107,34 @@ button{transition:transform .1s}button:active{transform:translateY(2px)}
 .records .amt{font-weight:700}
 .records .amt i{display:block;height:5px;margin:3px 0 0 auto;border-radius:5px;background:var(--c)}
 .records tr.sum td{background:linear-gradient(180deg,#f0535a,#b5131a);color:#fff;font-weight:700;border:0}
-#printArea{display:none}
+.pa{display:none;--card:#fff;--ink:#14213d;--mute:#4b5670;--line:#cfd5e3;--blue:#1d3270;--red:#d71920;background:#fff;color:#14213d;font-size:12px;line-height:1.5;color-scheme:light}
+.pa.shot{display:block;position:absolute;left:-10000px;top:0;width:718px}
+.pa *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important;text-shadow:none!important;animation:none!important}
+.pa .ph{border-bottom:3px solid var(--red);margin-bottom:10px;padding-bottom:6px}
+.pa .ph b{display:block;font-size:18px;color:var(--blue)}
+.pa .box{background:#fff;border:0;border-radius:0;padding:0;margin:0;overflow:visible}
+.pa .head{position:static}
+.pa .total{font-size:34px}
+.pa .kpi{grid-template-columns:repeat(3,1fr)}
+.pa .kpi>div{break-inside:avoid}
+.pa td,.pa th{white-space:normal;padding:4px 5px}
+.pa td.n{white-space:nowrap}
+.pa thead{display:table-header-group}
+.pa tr{break-inside:avoid}
+.pa .pg+.pg{break-before:page}
+.pa h2{margin:0 0 6px}
+.pa .records{font-size:11px;line-height:1.35}
+.pa .records th{padding:5px 8px}
+.pa .records td{padding:3px 8px}
+.pa .records .pill{font-size:10px;padding:0 10px}
+.pa .records .amt i{height:2px;margin-top:1px}
+.pa .bars{min-width:0;gap:10px;font-size:10px}
+.pa .bars div{font-size:9px}
 @page{size:A4 portrait;margin:10mm}
 @media print{
-  body.printing{--card:#fff;--ink:#14213d;--mute:#4b5670;--line:#cfd5e3;--blue:#1d3270;--red:#d71920;background:#fff;color:#14213d;font-size:12px;color-scheme:light}
-  body.printing *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important;text-shadow:none!important;animation:none!important}
+  body.printing{background:#fff}
   body.printing>*{display:none!important}
-  body.printing>#printArea{display:block!important}
-  #printArea .ph{border-bottom:3px solid var(--red);margin-bottom:10px;padding-bottom:6px}
-  #printArea .ph b{display:block;font-size:18px;color:var(--blue)}
-  #printArea .box{background:#fff;border:0;border-radius:0;padding:0;margin:0;overflow:visible}
-  #printArea .head{position:static}
-  #printArea .total{font-size:34px}
-  #printArea .kpi{grid-template-columns:repeat(3,1fr)}
-  #printArea .kpi>div{break-inside:avoid}
-  #printArea td,#printArea th{white-space:normal;padding:4px 5px}
-  #printArea td.n{white-space:nowrap}
-  #printArea thead{display:table-header-group}
-  #printArea tr{break-inside:avoid}
-  #printArea .pg+.pg{break-before:page}
-  #printArea h2{margin:0 0 6px}
-  #printArea .records{font-size:11px;line-height:1.35}
-  #printArea .records th{padding:5px 8px}
-  #printArea .records td{padding:3px 8px}
-  #printArea .records .pill{font-size:10px;padding:0 10px}
-  #printArea .records .amt i{height:2px;margin-top:1px}
-  #printArea .bars{min-width:0;gap:10px;font-size:10px}
-  #printArea .bars div{font-size:9px}
+  body.printing>.pa{display:block!important}
 }
 </style>
 </head>
@@ -396,6 +402,7 @@ function showPoint(e) {
   $('pt').innerHTML = `<div class="grid">${info.map(([k, v]) => `<div><span>${T(k)}</span><b>${v}</b></div>`).join('')}</div>`;
 }
 document.addEventListener('click', showPoint);
+document.addEventListener('click', e => { if (!e.target.closest('.dd')) document.querySelectorAll('.menu').forEach(m => m.hidden = true); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter') showPoint(e); });
 
 function monthList(end) {
@@ -421,7 +428,9 @@ function monthHtml(end) {
 }
 
 // ---------- Print ও Excel ডাউনলোড ----------
-const tools = key => `<div class="tools"><button type="button" data-print>🖨️ ${T('Print')}</button><button type="button" data-xls="${key}">⬇️ ${T('Download')}</button></div>`;
+const tools = key => `<div class="tools"><button type="button" data-print>🖨️ ${T('Print')}</button>
+  <div class="dd"><button type="button" data-menu aria-haspopup="true">⬇️ ${T('Download')} ▾</button>
+  <div class="menu" hidden><button type="button" data-xls="${key}">📗 Excel</button><button type="button" data-pdf="${key}">📕 PDF</button></div></div></div>`;
 const head = (title, key) => `<div class="head"><h2>${title}</h2>${tools(key)}</div>`;
 const rangeText = () => `${T('From')}: ${$('from').value}   ${T('To')}: ${$('to').value}`;
 const isYearly = key => key === 'month' || key === 'bars';
@@ -448,9 +457,9 @@ function recordsPages() {
   }).join('');
   return box;
 }
-function printBox(btn) {
+function buildArea(btn) {
   cleanPrint();
-  const key = btn.parentElement.querySelector('[data-xls]').dataset.xls;
+  const key = btn.closest('.tools').querySelector('[data-xls]').dataset.xls;
   const copy = key === 'records' ? recordsPages() : btn.closest('.box').cloneNode(true);
   copy.querySelectorAll('.tools, #pt').forEach(el => el.remove());
   // কপির SVG gradient-এর আলাদা ID দরকার, নইলে প্রিন্টে রং আসে না
@@ -462,9 +471,15 @@ function printBox(btn) {
   copy.querySelectorAll('table').forEach(t => { if (!t.querySelector('th')) return; const h = t.createTHead(); h.appendChild(t.rows[0]); });
   const area = document.createElement('div');
   area.id = 'printArea';
+  area.className = 'pa';
   if (key !== 'records') area.innerHTML = pageHead(subText(key));
   area.appendChild(copy);
   document.body.appendChild(area);
+  return area;
+}
+function printBox(btn) {
+  if (pdfBusy) return;
+  buildArea(btn);
   document.body.classList.add('printing');
   setTimeout(() => window.print(), 300);
 }
@@ -472,19 +487,48 @@ function cleanPrint() {
   document.body.classList.remove('printing');
   const old = $('printArea'); if (old) old.remove();
 }
-['pointerdown', 'keydown'].forEach(n => document.addEventListener(n, () => { if ($('printArea')) cleanPrint(); }, true));
+['pointerdown', 'keydown'].forEach(n => document.addEventListener(n, () => { if ($('printArea') && !pdfBusy) cleanPrint(); }, true));
 
-let excelLib;
-function loadExcel() {
-  if (window.ExcelJS) return Promise.resolve();
-  return excelLib = excelLib || new Promise((ok, fail) => {
+const libs = {};
+function loadScript(src) {
+  return libs[src] = libs[src] || new Promise((ok, fail) => {
     const s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';
+    s.src = src;
     s.onload = ok;
-    s.onerror = () => { excelLib = null; s.remove(); fail(new Error('ExcelJS')); };
+    s.onerror = () => { delete libs[src]; s.remove(); fail(new Error(src)); };
     document.head.appendChild(s);
   });
 }
+const fileName = (file, key) => `${file}_${isYearly(key) ? 'FY' + fyStart($('to').value) : $('from').value + '_' + $('to').value}`;
+const FILES = { total: 'Total-Sales', trend: 'Daily-Sales-Trend', month: 'Month-wise-Report', bars: 'Monthly-Sales-Trend', records: 'Detailed-Records' };
+
+// PDF: প্রিন্টের একই ডিজাইন ছবি তুলে A4 পাতায় বসানো (এতে বাংলা ঠিক থাকে)
+let pdfBusy = false;
+async function downloadPdf(btn) {
+  if (pdfBusy) return;
+  pdfBusy = true;
+  try {
+    await Promise.all([loadScript('https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js'),
+      loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js')]);
+    await document.fonts.ready;
+    const key = btn.dataset.pdf, area = buildArea(btn);
+    area.classList.add('shot');
+    area.querySelectorAll('[stroke="var(--red)"]').forEach(el => el.setAttribute('stroke', '#d71920'));
+    const pages = key === 'records' ? [...area.querySelectorAll('.pg')] : [area];
+    const pdf = new jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
+    for (let i = 0; i < pages.length; i++) {
+      const canvas = await html2canvas(pages[i], { scale: 2, useCORS: true, backgroundColor: '#fff', windowWidth: 718, scrollX: 0, scrollY: 0 });
+      const fit = Math.min(190 / canvas.width, 277 / canvas.height);
+      if (i) pdf.addPage();
+      pdf.addImage(canvas.toDataURL('image/jpeg', .92), 'JPEG', (210 - canvas.width * fit) / 2, 10, canvas.width * fit, canvas.height * fit);
+    }
+    pdf.save(fileName(FILES[key], key) + '.pdf');
+  } finally {
+    pdfBusy = false;
+    cleanPrint();
+  }
+}
+const loadExcel = () => loadScript('https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js');
 
 // Excel-এ বসানোর জন্য চার্টের ছবি
 function chartImage(items, type) {
@@ -527,28 +571,28 @@ async function downloadExcel(key) {
   let title, file, cols, rows, chart, totals, colors;
 
   if (key === 'total') {
-    title = T('Total Sales'); file = 'Total-Sales';
+    title = T('Total Sales'); file = FILES[key];
     cols = [['', 36], ['', 24], ['', 30]];
     rows = summary.map(([k, v, f, note]) => [k, { v, f }, note || '']);
   } else if (key === 'trend') {
-    title = T('Daily Sales Trend'); file = 'Daily-Sales-Trend';
+    title = T('Daily Sales Trend'); file = FILES[key];
     cols = [[T('Date'), 18], [T('Day'), 22], [T('Sales'), 24, TK]];
     rows = trend.map(([d, v]) => [date(d), weekday(d), v]);
     chart = chartImage(trend.map(([d, v]) => ({ label: d, value: v })), 'line');
   } else if (key === 'records') {
-    title = T('Detailed Records'); file = 'Detailed-Records';
+    title = T('Detailed Records'); file = FILES[key];
     cols = [[T('Date'), 18], [T('Day'), 20], [T('Amount'), 24, TK], [T('Engine Oil Qty'), 22, QT]];
     rows = [];
   } else {
     const list = monthList(end);
     colors = list.map(m => m.color);
     if (key === 'month') {
-      title = T('Month-wise Report'); file = 'Month-wise-Report';
+      title = T('Month-wise Report'); file = FILES[key];
       cols = [[T('Month'), 15], [T('Sales'), 18, TK], [T('Target'), 18, TK], [T('Achievement'), 14, PC], [T('Engine Lub Qty'), 17, QT], [T('Avg / Sales Day'), 18, TK]];
       rows = list.map(m => [m.name, m.sales, db.monthly, m.pct / 100, m.oil, m.avg]);
       chart = chartImage(list.map(m => ({ label: m.short, value: m.pct, text: num(m.pct, 1) + '%', color: m.color })), 'bar');
     } else {
-      title = T('Monthly Sales Trend'); file = 'Monthly-Sales-Trend';
+      title = T('Monthly Sales Trend'); file = FILES[key];
       cols = [[T('Month'), 36], [T('Sales'), 48, TK]];
       rows = list.map(m => [m.name, m.sales]);
       chart = chartImage(list.map(m => ({ label: m.short, value: m.sales, text: short(m.sales), color: m.color })), 'bar');
@@ -625,7 +669,7 @@ async function downloadExcel(key) {
   const blob = new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
-  link.download = `${file}_${isYearly(key) ? 'FY' + fyStart(end) : $('from').value + '_' + end}.xlsx`;
+  link.download = fileName(file, key) + '.xlsx';
   document.body.appendChild(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(link.href), 10000);
 }
@@ -663,7 +707,14 @@ document.addEventListener('click', async e => {
   if (d.page) d.page === 'out' ? logout() : show(d.page);
   if (d.range) setRange(d.range);
   if ('refresh' in d) load();
+  const menu = 'menu' in d ? t.nextElementSibling : null;
+  document.querySelectorAll('.menu').forEach(m => m.hidden = m !== menu || !m.hidden);
   if ('print' in d) printBox(t);
+  if (d.pdf) {
+    toast(T('Please wait…'));
+    try { await downloadPdf(t); $('msg').hidden = true; }
+    catch (err) { console.error(err); toast(T('Could not create the file.')); }
+  }
   if (d.xls) {
     t.disabled = true; toast(T('Please wait…'));
     try { await downloadExcel(d.xls); $('msg').hidden = true; }
